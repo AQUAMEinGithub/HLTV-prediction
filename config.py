@@ -13,7 +13,6 @@ FEATURES = [
     "maps_played",
     "rounds_played",
     "mvps",
-    "evps",
 ]
 
 BASELINE_FEATURES = ["rating"]
