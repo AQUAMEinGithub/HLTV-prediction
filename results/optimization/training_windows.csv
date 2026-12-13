@@ -1,0 +1,13 @@
+rating_mode,training_years,training_samples,precision_at_20,correct_at_20
+raw,2018-2023,8193,0.6,12
+raw,2019-2023,6604,0.7,14
+raw,2020-2023,5177,0.65,13
+raw,2021-2023,3984,0.65,13
+raw,2022-2023,2521,0.6,12
+raw,2023-2023,1071,0.55,11
+percentile,2018-2023,8193,0.65,13
+percentile,2019-2023,6604,0.65,13
+percentile,2020-2023,5177,0.65,13
+percentile,2021-2023,3984,0.65,13
+percentile,2022-2023,2521,0.65,13
+percentile,2023-2023,1071,0.55,11

@@ -1,0 +1,4 @@
+split,year,model,precision_at_20,correct_at_20
+val,2024,baseline,0.35,7
+val,2024,random_forest,0.75,15
+val,2024,random_forest_evp,0.9,18
