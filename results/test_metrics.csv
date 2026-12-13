@@ -1,0 +1,4 @@
+split,year,model,precision_at_20,correct_at_20
+test,2025,baseline,0.4,8
+test,2025,random_forest,0.55,11
+test,2025,random_forest_evp,0.75,15
