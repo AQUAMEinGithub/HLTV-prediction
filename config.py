@@ -8,6 +8,7 @@ VAL_PATH = DATA_DIR / "val.csv"
 TEST_PATH = DATA_DIR / "test.csv"
 
 FEATURES = [
+    "kpr",
     "rating",
     "kd_ratio",
     "maps_played",

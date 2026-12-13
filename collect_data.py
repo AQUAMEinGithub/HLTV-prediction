@@ -184,7 +184,7 @@ def build_stats(csgo_path: Path, cs2_path: Path, supplement_path: Path | None = 
     candidates = stats.loc[stats["maps_played"].ge(MIN_MAPS)].copy()
     if candidates["deaths"].eq(0).any():
         raise ValueError("A candidate is missing a valid death total")
-    candidates["rating"] = candidates["kills"] / candidates["rounds_played"]
+    candidates["kpr"] = candidates["kills"] / candidates["rounds_played"]
     candidates["kd_ratio"] = candidates["kills"] / candidates["deaths"]
     return candidates
 
