@@ -58,10 +58,36 @@ SHA-256 checksums for the archives downloaded on December 11, 2026
 | `csgo_pro_games_data.csv` | `963154fa2069c5b0a63de48f0d908373a155363d56d03ad4d62bcdd3c22f7057` |
 | `counter-strike-pro-matches.zip` | `4a3a59424904b0d699f6675c0f8368a0f54d267bcf045f72e87e5182dc42ebea` |
 
+## Annual HLTV Rating
+
+The `rating` feature comes from the official HLTV player statistics table for each calendar year. The dates span January 1 through December 31, with all maps and event types included. The 2020 and 2023 snapshots use a 10-map minimum to obtain Rating 2.0. The other years use a zero-map minimum. The 2020 snapshot uses the CS:GO filter, and the 2024 and 2025 snapshots use the CS2 filter. [HLTV player statistics](https://www.hltv.org/stats/players)
+
+We joined the ratings to the existing candidates using the year and normalized player handles. A blank marks a player-year without a verified match. The separately published annual Top 20 list supplies `top20`.
+
+| Year | Rating version | Ratings matched | HLTV source |
+| --- | --- | ---: | --- |
+| 2018 | 2.0 | 1,496 / 1,589 | [2018 player statistics](https://www.hltv.org/stats/players?startDate=2018-01-01&endDate=2018-12-31&minMapCount=0) |
+| 2019 | 2.0 | 1,346 / 1,427 | [2019 player statistics](https://www.hltv.org/stats/players?startDate=2019-01-01&endDate=2019-12-31&minMapCount=0) |
+| 2020 | 2.0 | 1,166 / 1,193 | [2020 player statistics](https://www.hltv.org/stats/players?startDate=2020-01-01&endDate=2020-12-31&minMapCount=10&csVersion=CSGO) |
+| 2021 | 2.0 | 1,417 / 1,463 | [2021 player statistics](https://www.hltv.org/stats/players?startDate=2021-01-01&endDate=2021-12-31&minMapCount=0) |
+| 2022 | 2.0 | 1,398 / 1,450 | [2022 player statistics](https://www.hltv.org/stats/players?startDate=2022-01-01&endDate=2022-12-31&minMapCount=0) |
+| 2023 | 2.0 | 1,047 / 1,071 | [2023 player statistics](https://www.hltv.org/stats/players?startDate=2023-01-01&endDate=2023-12-31&minMapCount=10) |
+| 2024 | 3.0 | 369 / 396 | [2024 player statistics](https://www.hltv.org/stats/players?startDate=2024-01-01&endDate=2024-12-31&minMapCount=0&csVersion=CS2) |
+| 2025 | 3.0 | 320 / 353 | [2025 player statistics](https://www.hltv.org/stats/players?startDate=2025-01-01&endDate=2025-12-31&minMapCount=0&csVersion=CS2) |
+
+Four ambiguous handles were resolved manually by checking the full player name and HLTV player ID. The coverage counts above include these corrections.
+
+| Year | Player | HLTV player ID | Rating | HLTV source |
+| --- | --- | ---: | ---: | --- |
+| 2018 | NiKo (Nikola Kovač) | 3741 | 1.22 | [2018 overview](https://www.hltv.org/stats/players/3741/niko?startDate=2018-01-01&endDate=2018-12-31) |
+| 2018 | rain (Håvard Nygaard) | 8183 | 1.09 | [2018 overview](https://www.hltv.org/stats/players/8183/rain?startDate=2018-01-01&endDate=2018-12-31) |
+| 2019 | KRIMZ (Freddy Johansson) | 7528 | 1.10 | [2019 overview](https://www.hltv.org/stats/players/7528/krimz?startDate=2019-01-01&endDate=2019-12-31) |
+| 2025 | NiKo (Nikola Kovač) | 3741 | 1.15 | [2025 CS2 overview](https://www.hltv.org/stats/players/3741/niko?startDate=2025-01-01&endDate=2025-12-31&csVersion=CS2) |
+
 ## Fields and Candidate Eligibility
 
 - A candidate must have played at least 20 valid maps during the year. A valid map has a score and kill and death counts for all 10 players. We deduplicated the map results and excluded series-level totals and incomplete records. The two teams’ map scores add up to the total rounds played, including overtime.
-- `rating` is total kills divided by total rounds, and `kd_ratio` is total kills divided by total deaths. Match dates determine the calendar year. `maps_played` and `rounds_played` count the maps and rounds retained from the archives.
+- `kpr` is total kills divided by total rounds, and `kd_ratio` is total kills divided by total deaths. Match dates determine the calendar year. `maps_played` and `rounds_played` count the maps and rounds retained from the archives.
 - `mvps` counts the player’s event MVP awards by the calendar year in which each event ended. `BLAST Premier: Global Final 2020` ended in January 2021 and counts toward 2021. The cross-checked end date for `ICE Challenge 2020` is February 6, 2020. [Event schedule](https://escharts.com/tournaments/csgo/ice-london-2020/schedule)
 - Player matching accounts for capitalization and handles such as `device` and `dev1ce`. `NiKo` and the Danish player `niko (Denmark)` are treated as separate players. The annual rankings determine each player’s `top20` label. All 20 ranked players are present for each year in the output CSVs.
 

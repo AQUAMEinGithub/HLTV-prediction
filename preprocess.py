@@ -1,4 +1,4 @@
-"""Build the three season splits from local player, ranking, and award CSVs."""
+"""Build season splits from player, ranking, and award CSVs before joining HLTV ratings."""
 
 import argparse
 from pathlib import Path
@@ -7,18 +7,23 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
-from config import DATA_DIR, FEATURES, LABEL, TEST_PATH, TOP_K, TRAIN_PATH, VAL_PATH
+from config import DATA_DIR, LABEL, TEST_PATH, TOP_K, TRAIN_PATH, VAL_PATH
 
 
 YEARS = range(2018, 2026)
-STATS_FIELDS = ["player_id", "player", "rating", "kd_ratio", "maps_played", "rounds_played"]
+MATCH_STAT_FIELDS = ["kpr", "kd_ratio", "maps_played", "rounds_played"]
+STATS_FIELDS = ["player_id", "player", *MATCH_STAT_FIELDS]
+BASE_NUMERIC_FIELDS = [*MATCH_STAT_FIELDS, "mvps"]
 COUNT_FIELDS = {"maps_played", "rounds_played", "mvps"}
-OUTPUT_COLUMNS = ["year", "player", *FEATURES, LABEL]
+OUTPUT_COLUMNS = ["year", "player", *BASE_NUMERIC_FIELDS, LABEL]
 EVP_OBSERVED = "evps_observed"
 
 
 def read_year_table(path: Path, year: int, columns: list[str]) -> pd.DataFrame:
     table = pd.read_csv(path, dtype="string", keep_default_na=False, encoding="utf-8-sig")
+    # Older player stats built by this pipeline used "rating" for KPR.
+    if "kpr" in columns and "kpr" not in table and "rating" in table:
+        table = table.rename(columns={"rating": "kpr"})
     required = {"year", *columns}
     if missing := required - set(table.columns):
         raise ValueError(f"{path}: missing columns {', '.join(sorted(missing))}")
@@ -59,7 +64,7 @@ def build_year(raw_dir: Path, year: int) -> pd.DataFrame:
         raise ValueError(f"{ranking_path}: expected {TOP_K} distinct official selections")
 
     add_mvp_counts(raw_dir / f"awards_{year}.csv", stats, year)
-    for feature in FEATURES:
+    for feature in BASE_NUMERIC_FIELDS:
         if feature not in stats:
             raise ValueError(f"{stats_path}: missing feature {feature}")
         values = pd.to_numeric(stats[feature], errors="coerce")
